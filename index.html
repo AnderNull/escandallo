@@ -50,7 +50,10 @@
     <div class="bg-white rounded-2xl shadow-sm p-4 space-y-3">
       <div class="flex justify-between items-center">
         <h2 class="font-bold">Producto</h2>
-        <button id="btnNuevo" class="text-xs text-orange-700 font-semibold px-3 py-1.5 rounded-lg bg-orange-50">↺ Nuevo cálculo</button>
+        <div class="flex gap-2">
+          <button id="btnEjemplo" class="text-xs text-orange-700 font-semibold px-3 py-1.5 rounded-lg bg-orange-50">✨ Ejemplo</button>
+          <button id="btnNuevo" class="text-xs text-orange-700 font-semibold px-3 py-1.5 rounded-lg bg-orange-50">↺ Nuevo cálculo</button>
+        </div>
       </div>
       <label class="block">
         <span class="text-xs font-medium text-stone-500">Nombre del lote o producto</span>
@@ -436,6 +439,31 @@ document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', ()
 $('btnNuevo').addEventListener('click', () => {
   if (!confirm('¿Empezar un cálculo nuevo? Se borrarán los datos actuales del formulario.')) return;
   S = estadoInicial(); renderTodo(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const EJEMPLO = {
+  producto: 'Almuerzos del día (ejemplo)', categoria: 'Almuerzos', unidades: 10,
+  modoMP: 'detalle', mpGlobal: 0,
+  insumos: [
+    { nombre: 'Pollo (3 kg)', valor: 120000 },
+    { nombre: 'Arroz', valor: 25000 },
+    { nombre: 'Frijoles', valor: 30000 },
+    { nombre: 'Plátano maduro', valor: 20000 },
+    { nombre: 'Verduras y ensalada', valor: 35000 },
+    { nombre: 'Aceite, condimentos y gas', valor: 40000 },
+    { nombre: 'Jugo natural', valor: 30000 }
+  ],
+  empaques: [
+    { nombre: 'Paquete platos icopor', modo: 'paquete', valorPaquete: 10000, unidadesPaquete: 50, valorDirecto: 0 },
+    { nombre: 'Bolsa + servilleta', modo: 'directo', valorPaquete: 0, unidadesPaquete: 0, valorDirecto: 150 }
+  ],
+  ganancia: 50
+};
+$('btnEjemplo').addEventListener('click', () => {
+  const tieneDatos = S.producto.trim() || S.insumos.some((i) => i.nombre || i.valor) || S.empaques.length;
+  if (tieneDatos && !confirm('¿Cargar el ejemplo? Se reemplazarán los datos actuales del formulario.')) return;
+  S = JSON.parse(JSON.stringify(EJEMPLO)); renderTodo(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('Ejemplo cargado: cambia los valores para ver cómo se recalcula', 'info');
 });
 
 /* ===================== Guardar en Sheets ===================== */
